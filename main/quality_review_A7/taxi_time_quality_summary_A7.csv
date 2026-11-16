@@ -1,0 +1,8 @@
+Check,Count
+Total observations,2072
+Missing or invalid taxi times,0
+Negative taxi times,3
+Zero taxi times,0
+Taxi times over 120 minutes,17
+Total flagged observations,20
+Rows with duplicate IDs,0
