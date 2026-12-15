@@ -1,7 +1,13 @@
 
+from pathlib import Path
+
 import pandas as pd
 
-df = pd.read_csv("features.csv")
+folder = Path(__file__).resolve().parent
+input_file = folder / "features_clean.csv"
+
+print("Loading dataset from:", input_file)
+df = pd.read_csv(input_file)
 
 df["date"] = pd.to_datetime(
     df["id"].str.extract(
@@ -10,6 +16,15 @@ df["date"] = pd.to_datetime(
     format="%d-%b-%Y",
     errors="coerce"
 )
+print("\nAvailable dataset dates:")
+print("Earliest date:", df["date"].min())
+print("Latest date:", df["date"].max())
+
+print("\nObservations per date:")
+print(df["date"].value_counts().sort_index())
+
+print("\nTotal observations:", len(df))
+
 # selected date range for the dataset reduction
 start = pd.Timestamp("2021-10-15")
 end = pd.Timestamp("2021-10-21")

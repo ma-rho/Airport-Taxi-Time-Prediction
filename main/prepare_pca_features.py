@@ -10,7 +10,7 @@ from sklearn.pipeline import Pipeline
 
 # LOAD DATASET
 
-df = pd.read_csv("reduced_features_cleaned_A7.csv")
+df = pd.read_csv("reduced_features.csv")
 
 print("Original dataset shape:", df.shape)
 
